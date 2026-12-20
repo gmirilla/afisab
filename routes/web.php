@@ -306,6 +306,12 @@ Route::middleware(['auth', 'verified', 'active', 'throttle:240,1'])->group(funct
                 Route::delete('/failed/{uuid}', [Admin\QueueController::class, 'forget'])->name('.forget');
             });
 
+            // Mail settings check: super-admin only
+            Route::middleware('permission:mail.manage')->prefix('mail-test')->name('mail-test')->group(function () {
+                Route::get('/', [Admin\MailTestController::class, 'index']);
+                Route::post('/', [Admin\MailTestController::class, 'send'])->middleware('throttle:6,1')->name('.send');
+            });
+
             // Who signs the agreements for the company
             Route::middleware('permission:signatory.manage')->prefix('signatory')->name('signatory')->group(function () {
                 Route::get('/', [Admin\SignatoryController::class, 'index']);

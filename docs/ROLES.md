@@ -74,6 +74,7 @@ after changing it (safe to re-run). `super-admin` receives every permission and 
 | Investment agreement: generate or re-issue (new version, reason required) | `POST /admin/investments/{id}/policy/reissue` | `policies.issue` (compliance); audited |
 | Policy signatory (MD signature), company stamp and receipt address/contact lines: view, upload, reactivate, edit | `/admin/signatory` | `signatory.manage` (super-admin only); password required |
 | Job queue: view, pause/resume, restart workers, run now, retry failed jobs, delete failed jobs | `/admin/queue` | `queue.manage` (super-admin only); password for pause and delete |
+| Mail test: see the mail settings (password hidden), send a test email now or through the queue | `/admin/mail-test` | `mail.manage` (super-admin only); every test is audited |
 | Receipts: download | `/admin/receipts/{id}/download` | `investors.view` |
 | Receipts: resend to investor | `/admin/investments/{id}/receipt/send` | `policies.send` |
 | Receipts: re-issue a corrected version, void | `/admin/investments/{id}/receipt/reissue`, `/admin/receipts/{id}/void` | `policies.issue` |

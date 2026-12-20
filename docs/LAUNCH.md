@@ -48,7 +48,7 @@ Work top to bottom. Nothing in section 1 is a software task: each needs the owne
 | ☐ | Host runs PHP 8.3+ with the required extensions: upload `deploy/check-host.php` and run `php check-host.php` over SSH (0 failures) |
 | ☐ | HTTPS certificate installed; the domain redirects `http` to `https` |
 | ☐ | MySQL database and user created; backups off-server arranged |
-| ☐ | Email sending works: run `php artisan afisab:test-mail you@example.com` and confirm it arrives (not in spam); SPF/DKIM set up for the domain. The queue cron line in `deploy/crontab.txt` is what actually sends them |
+| ☐ | Email sending works: use the super-admin **Mail test** page (or run `php artisan afisab:test-mail you@example.com`) and confirm it arrives (not in spam); SPF/DKIM set up for the domain. The queue cron line in `deploy/crontab.txt` is what actually sends them |
 | ☐ | Cron jobs added from `deploy/crontab.txt` (scheduler, queue, backup) |
 
 ## 3. Deploy (see [DEPLOYMENT.md](DEPLOYMENT.md))

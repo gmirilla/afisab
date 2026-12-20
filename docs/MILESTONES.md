@@ -322,3 +322,7 @@ Outstanding, not engineering:
 | 2026-10-14 | Milestone 5 completed: trading cycles, purchases with maker-checker and budget cap, stock with QA, expenses, sales, cycle close feeding the monthly distribution |
 | 2026-10-14 | Milestone 4 completed: funds and per-policy views, ledger drill-down, capital payouts with maker-checker, reconciliation, cash guard |
 | 2026-10-14 | Owner decided profit split (30/70 of profit after 20% retention) and monthly cadence (calculate 27th, pay by month end). Per-cycle crediting replaced by the monthly distribution run |
+
+### Addendum: mail test page (2026-12-20)
+
+- [x] `/admin/mail-test` (super-admin only, new permission `mail.manage`): shows the mail settings (mailer, from, SMTP host/port, encryption, username; the password is only reported as set or not), warns about the log mailer, placeholder from-address and a missing SMTP password, and sends a test email either **now** (shows the mail server's exact error) or **through the queue** (also proves the worker runs). Throttled and audited. Run `php artisan db:seed --class=RolesAndPermissionsSeeder` on an existing server to create the permission.
